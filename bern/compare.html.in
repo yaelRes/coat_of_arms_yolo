@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bern | Compare detectors</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e2b;background:#f5f3ee;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:1600px;display:grid;grid-template-columns:375px minmax(0,1fr);gap:30px;padding:24px 3vw;margin:auto}
+h1{font:normal 36px Georgia,serif;letter-spacing:-1px;margin:6px 0 10px}small{color:#236354;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+p{font-size:14px;color:#53665f;margin:9px 0}.row{display:flex;align-items:center;gap:8px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #bacbc3;border-radius:8px;padding:8px 10px}
+button:hover,select:hover{border-color:#125547}select{width:100%;min-width:0;font-size:13px}button[aria-pressed=true]{color:white;background:#125547;border-color:#125547}
+#choices button,.head{width:100%;display:grid;grid-template-columns:1fr 60px 65px;text-align:right;align-items:center;gap:5px;padding:11px 9px;font-size:14px;margin:5px 0}
+.head{font-size:11px;font-weight:600;color:#4b625a;padding-top:0;padding-bottom:0}.head :first-child,#choices button :first-child{text-align:left;overflow-wrap:anywhere}
+#summary{font-size:16px;font-weight:600;margin:13px 0 5px;color:#174e44}#options{gap:13px;margin-bottom:12px}
+label{font-size:14px}input{accent-color:#125547}article{min-width:0}figure{background:#182020;margin:0;display:flex;align-items:center;justify-content:center;height:calc(100dvh - 110px);min-height:350px;border-radius:12px;overflow:hidden}
+#frame{position:relative}img{display:block;width:100%;height:100%}.box{position:absolute;border:2px solid var(--c);box-shadow:0 0 0 1px #0009,inset 0 0 0 1px #0009}
+.box span{position:absolute;top:-2px;left:-2px;background:var(--c);font:700 12px "Segoe UI",Arial;padding:0 3px;white-space:nowrap}
+#cap{font-size:13px;overflow-wrap:anywhere;margin:10px 0}#page{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#page button{font-size:14px}#page span{color:#53665f;font-size:13px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px;gap:12px}h1{font-size:28px}figure{height:70dvh;min-height:250px}#choices button{padding:7px 8px}p{font-size:13px}#options{margin:6px 0}}
+</style></head>
+<body><main><aside><small>Stained glass · Bern</small><h1>Compare detectors</h1>
+<div class="row"><button id="prev" aria-label="Previous image">←</button><select id="photos" aria-label="Photograph"></select><button id="next" aria-label="Next image">→</button></div>
+<div id="page"><span id="count"></span></div>
+<div class="head"><span>Prediction file</span><span>Boxes</span><span>Below<br>50%</span></div>
+<div id="choices"></div>
+<div id="summary"></div>
+<div class="row" id="options"><label><input id="boxes" type="checkbox" checked> Boxes</label><label><input id="scores" type="checkbox" checked> Confidence</label></div>
+<p>Choose a prediction file to see its boxes. Gold marks scores below 50%. Blue marks manual annotations.</p>
+<p>Only photographs shared by all the selected files are shown. The box count includes every supplied prediction, even if its confidence is low.</p>
+</aside>
+<article><figure id="stage"><div id="frame"><img id="photo" alt="Selected stained-glass photograph"></div></figure><p id="cap"></p></article></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),img=$('photo'),frame=$('frame');
+let idx=0,sel=0;
+data.photos.forEach((p,i)=>$('photos').add(new Option(p.name,i)));
+function fit(){
+ const {w,h}=data.photos[idx];
+ const k=Math.min($('stage').clientWidth/w,$('stage').clientHeight/h);
+ frame.style.width=w*k+'px';frame.style.height=h*k+'px';
+}
+function render(){
+ const photo=data.photos[idx];
+ $('choices').replaceChildren();
+ data.models.forEach((name,i)=>{
+  const prediction=photo.boxes[i],button=document.createElement('button');
+  const low=prediction.filter(b=>b.confidence!==null&&b.confidence<.5).length;
+  for(const val of [name,prediction.length,low]){
+   const label=document.createElement('span');label.textContent=val;button.append(label);
+  }
+  button.setAttribute('aria-pressed',i===sel);
+  button.onclick=()=>{sel=i;$('boxes').checked=true;render()};
+  $('choices').append(button);
+ });
+ const boxes=photo.boxes[sel];
+ $('summary').textContent=boxes.length+(boxes.length===1?' box':' boxes');
+ frame.querySelectorAll('.box').forEach(b=>b.remove());
+ if(!$('boxes').checked)return;
+ for(const {bbox:[x,y,r,d],confidence:score} of boxes){
+  const b=document.createElement('div');b.className='box';
+  Object.assign(b.style,{left:x*100/photo.w+'%',top:y*100/photo.h+'%',width:(r-x)*100/photo.w+'%',height:(d-y)*100/photo.h+'%'});
+  b.style.setProperty('--c',score===null?'#82c5ff':score<.5?'#ffd15a':'#4ef2c2');
+  if($('scores').checked){
+   const s=document.createElement('span');
+   s.textContent=score===null?'Manual':Math.round(score*100)+'%';
+   b.append(s);
+  }
+  frame.append(b);
+ }
+}
+function openPhoto(n){
+ idx=(n+data.photos.length)%data.photos.length;
+ const photo=data.photos[idx];
+ $('photos').value=idx;$('count').textContent=(idx+1)+' of '+data.photos.length+' photographs';
+ $('cap').textContent=photo.name;img.src=photo.src;fit();render();
+}
+$('photos').onchange=e=>openPhoto(+e.target.value);
+$('prev').onclick=()=>openPhoto(idx-1);$('next').onclick=()=>openPhoto(idx+1);
+$('boxes').onchange=$('scores').onchange=render;window.onresize=fit;
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')openPhoto(idx+1);if(e.key==='ArrowLeft')openPhoto(idx-1)};
+openPhoto(idx);
+</script></body></html>

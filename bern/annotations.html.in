@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canton of Bern · Coat of arms annotations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#182926;font:15px/1.5 "Segoe UI",Arial,sans-serif;--green:#145349;--muted:#5b6965;--line:#d5d9d3}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 13px;font-weight:600;font-size:14px}
+button:hover{border-color:#49786b}button:disabled{opacity:.4;cursor:auto}button:focus-visible,input:focus-visible{outline:3px solid #1788c9;outline-offset:2px}
+button.active,.primary{background:var(--green);color:white;border-color:var(--green)}
+main{max-width:1540px;margin:auto;padding:0 4vw 60px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.mark{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--green);text-transform:uppercase}
+h1{font:normal clamp(40px,4.1vw,68px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
+.intro{display:flex;justify-content:space-between;align-items:center;padding:32px 0 28px;gap:18px;flex-wrap:wrap}
+p{margin:0;color:var(--muted)}.stats{display:flex;gap:24px}.stats div{padding-left:23px;border-left:1px solid #c4cbc4}
+.stats b{display:block;font:normal 38px Georgia,serif}.stats span{font-size:13px;color:var(--muted)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#filters button{border-radius:25px}#filters{gap:6px}input{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:200px;font-size:14px}
+#legend{justify-content:space-between;font-size:13px;color:var(--muted);margin:16px 0 12px}
+.dot{width:11px;height:11px;display:inline-block;background:#4ef2c2;border:1px solid #24947b;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dot.gold{background:#ffd15a;border-color:#b58a22}.dot.blue{background:#8ac4ff;border-color:#3064a3}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{overflow:hidden;border-radius:12px;background:white;padding:0;text-align:left;box-shadow:0 2px 5px #122c2208;transition:box-shadow .15s}
+.card:hover{box-shadow:0 6px 18px #21352522}.photo{display:flex;align-items:center;justify-content:center;height:clamp(270px,26vw,400px);background:#141c1c}
+.frame{position:relative;flex:none}.frame img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.rect{position:absolute;border:2px solid var(--color);box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0005;pointer-events:none}
+.rect span{position:absolute;top:-2px;left:-2px;background:var(--color);font:700 11px/1.4 "Segoe UI",sans-serif;color:#102221;white-space:nowrap;padding:0 3px;border-radius:1px}
+.hide .rect{display:none}.meta{display:flex;align-items:center;gap:10px;padding:14px 15px}
+.title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}.num{font:12px Consolas,monospace;color:var(--muted)}
+.badge{color:#155e4c;background:#e5f4ee;font-size:12px;padding:4px 8px;border-radius:5px}.empty{background:#f4ede4;color:#854814}
+#nothing{text-align:center;padding:40px}footer{font-size:13px;margin-top:28px;color:var(--muted)}
+dialog{width:96vw;height:95dvh;max-width:1800px;border:0;border-radius:14px;color:inherit;padding:0;background:white}
+dialog::backdrop{background:#0b1919d9}dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;padding:12px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.bar strong{overflow-wrap:anywhere;flex:1;font-size:14px;max-height:70px;overflow:auto}
+#layout{display:flex;flex:1;min-height:0}#view{flex:1;min-width:0;min-height:0;overflow:auto;background:#101818;display:flex}
+#large{margin:auto;user-select:none}#large.draw{cursor:crosshair;touch-action:none}#large .rect span{font-size:13px}
+aside{width:304px;padding:18px;overflow:auto}aside h2{font:25px Georgia,serif;margin:14px 0 8px}
+aside p{font-size:13px;margin:12px 0}#list{margin:12px 0}#list>div{display:flex;gap:5px;margin:6px 0}
+#list button:first-child{flex:1;text-align:left;font-size:13px}#list button:last-child{color:#8e321d}#list .selected{background:#e2efeb;border-color:#1d6b59}
+.rect.chosen{outline:2px dashed white;outline-offset:3px;z-index:2}
+.full{width:100%}#editNote{color:#8e4019}#saveInfo{font-size:13px;color:#745019}
+@media(max-width:1060px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:first-child{border:0;padding-left:0}.photo{height:340px}}
+@media(max-width:760px){#layout{flex-direction:column}aside{width:100%;max-height:37%;padding:12px}dialog{height:98dvh;width:98vw}.bar{padding:8px;gap:5px}.bar button{padding:7px}#grid{grid-template-columns:1fr}.stats{gap:15px}.stats div{padding-left:13px}.stats b{font-size:30px}.intro{padding:20px 0}.stats span{font-size:12px}.photo{height:390px}#filters button{font-size:12px;padding:7px 10px}#legend{font-size:12px}input{width:165px}}
+</style></head>
+<body><main>
+<header><div class="row mark">Heraldry &nbsp; / &nbsp; Stained glass</div>
+<div class="row"><span id="saveInfo"></span><button class="primary export">Download annotations ↓</button></div></header>
+<section class="intro"><div><div class="mark">Coat of arms &nbsp; · &nbsp; YOLO</div><h1>Canton of Bern</h1>
+<p>Open a photograph to inspect or correct its predicted boxes.</p></div>
+<div class="stats"><div><b id="photos"></b><span>Photographs</span></div><div><b id="total"></b><span>Boxes</span></div><div><b id="low"></b><span>Below 50%</span></div><div><b id="zero"></b><span>No boxes</span></div></div></section>
+<div class="tools"><div id="filters" class="row"><button class="active">All photos</button><button>Below 50%</button><button>No boxes</button><button>Edited</button></div>
+<div class="row"><input type="search" id="search" placeholder="Search filenames" aria-label="Search filenames"><button id="toggle">Hide boxes</button></div></div>
+<div class="row" id="legend"><div class="row"><span><i class="dot"></i>50% or higher</span><span><i class="dot gold"></i>Below 50%</span><span><i class="dot blue"></i>Manual</span></div><span id="shown"></span></div>
+<div id="grid"></div><p id="nothing" hidden>No matching photos. Clear the search or select All photos.</p>
+<footer>A missing box does not establish that a photograph contains no coats of arms. Scores are model confidence estimates. Download to keep edits before closing. The JSON includes every photo, even when filters are active.</footer>
+</main>
+<dialog id="viewer"><div class="bar"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button><span id="pos" class="num"></span><strong id="name"></strong><button id="closeBtn">Close ×</button></div>
+<div id="layout"><div id="view"><div id="large" class="frame"></div></div>
+<aside><div class="row"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><button id="eyes">Hide boxes</button></div>
+<h2 id="boxTitle"></h2><p id="dimensions"></p><div id="list"></div>
+<div class="row"><button id="draw">+ Draw box</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<p id="hint"></p><p id="editNote"></p><button class="primary full export">Download annotations ↓</button>
+<p>Exports all photos as JSON in original pixel coordinates. Changes stay in this tab until downloaded.</p></aside></div></dialog>
+<script>
+'use strict';
+const items=__PHOTOS__;
+const $=id=>document.getElementById(id), dlg=$('viewer'), big=$('large'), view=$('view');
+const original=items.map(o=>o.boxes), edits=original.map(x=>x.slice()), historyByImage=items.map(()=>[]);
+let mode=0,visible=[],order=[],index=0,zoom=1,show=true,detail=true,selected=-1,drawing=false,start=null,temp=null,dirty=false;
+const low=b=>b.confidence!==null&&b.confidence<.5, changed=i=>JSON.stringify(edits[i])!==JSON.stringify(original[i]);
+function elem(t,c,s){let e=document.createElement(t);e.className=c||'';if(s!==undefined)e.textContent=s;return e}
+function pct(b){return b.confidence==null?'Manual':+(b.confidence*100).toFixed(1)+'%'}
+function place(el,bb,o){let [x,y,r,d]=bb;Object.assign(el.style,{left:x*100/o.w+'%',top:y*100/o.h+'%',width:(r-x)*100/o.w+'%',height:(d-y)*100/o.h+'%'})}
+function overlay(f,i,full){
+ f.querySelectorAll('.rect').forEach(e=>e.remove());
+ edits[i].forEach((b,n)=>{
+ let e=elem('div','rect'+(full&&n===selected?' chosen':''));
+ e.style.setProperty('--color',b.confidence===null?'#8ac4ff':low(b)?'#ffd15a':'#4ef2c2');
+ e.append(elem('span','',(full?(n+1)+' · ':'')+pct(b)));place(e,b.bbox,items[i]);f.append(e)
+ })
+}
+function size(f,o,parent,z){let ratio=Math.min(parent.clientWidth/o.w,parent.clientHeight/o.h)*z;f.style.width=o.w*ratio+'px';f.style.height=o.h*ratio+'px'}
+function picture(i){let im=elem('img'); im.alt=items[i].name;im.src=items[i].src;im.draggable=false;return im}
+function render(){
+ let query=$('search').value.trim().toLowerCase(),all=edits.flat();
+ $('photos').textContent=items.length;$('total').textContent=all.length;$('low').textContent=all.filter(low).length;$('zero').textContent=edits.filter(a=>!a.length).length;
+ visible=items.map((_,i)=>i).filter(i=>items[i].name.toLowerCase().includes(query)&&[true,edits[i].some(low),!edits[i].length,changed(i)][mode]);
+ $('grid').replaceChildren();$('nothing').hidden=!!visible.length;
+ $('shown').textContent=visible.length+' of '+items.length+' photos';
+ for(let i of visible){
+ let o=items[i], n=edits[i].length, card=elem('button','card'),photo=elem('div','photo'),f=elem('div','frame'),meta=elem('div','meta');
+ card.title=o.name;card.onclick=()=>{order=visible.slice();openPhoto(i)};
+ f.append(picture(i));f.dataset.i=i;overlay(f,i,false);photo.append(f);
+ meta.append(elem('span','num',String(i+1).padStart(2,'0')),elem('span','title',o.name),elem('span','badge'+(n?'':' empty'),(changed(i)?'Edited · ':'')+(n===1?'1 box':n?n+' boxes':'No boxes')));
+ card.append(photo,meta);$('grid').append(card)
+ }
+ resizeGrid()
+}
+function resizeGrid(){document.querySelectorAll('#grid .frame').forEach(f=>size(f,items[+f.dataset.i],f.parentElement,1))}
+
+function scale(z){zoom=Math.min(4,Math.max(1,z));size(big,items[index],view,zoom);$('fit').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%';$('minus').disabled=zoom===1;$('plus').disabled=zoom===4}
+function openPhoto(i){
+ index=i;selected=-1;drawing=false;detail=true;start=null;temp=null;
+ if(!dlg.open)dlg.showModal();
+ $('pos').textContent=(order.indexOf(i)+1)+' / '+order.length;$('name').textContent=items[i].name;
+ $('next').disabled=$('prev').disabled=order.length<2;
+ big.replaceChildren(picture(i));scale(1);update();dlg.querySelector('aside').scrollTop=0
+}
+function update(){
+ let boxes=edits[index],o=items[index];
+ big.classList.toggle('hide',!detail);big.classList.toggle('draw',drawing);$('eyes').textContent=detail?'Hide boxes':'Show boxes';
+ $('draw').classList.toggle('active',drawing);$('draw').textContent=drawing?'Cancel drawing':'+ Draw box';
+ $('undo').disabled=!historyByImage[index].length;$('reset').disabled=!changed(index);
+ $('boxTitle').textContent=boxes.length===1?'1 coat of arms':boxes.length?boxes.length+' coats of arms':'No boxes';
+ $('dimensions').textContent=o.w+' × '+o.h+' px  ·  '+(changed(index)?'Edited':'Model predictions');
+ $('hint').textContent=drawing?'Drag from one corner to the opposite corner on the photo.':'Select a box to highlight it. To correct a box, remove it and draw a replacement.';
+ $('editNote').textContent=dirty?'Download to save your changes.':'';
+ $('saveInfo').textContent=dirty?'Unsaved edits':'';
+ let list=$('list');list.replaceChildren();
+ if(!boxes.length)list.append(elem('p','','Check this photo for missed coats of arms.'));
+ boxes.forEach((b,n)=>{
+  let row=elem('div'),btn=elem('button',selected===n?'selected':''),remove=elem('button','','Remove');
+  btn.append(elem('i','dot'+(b.confidence===null?' blue':low(b)?' gold':'')),document.createTextNode('Box '+(n+1)+' · '+pct(b)));
+  btn.title='Pixels [left, top, right, bottom]  '+b.bbox.join(', ');
+  btn.onclick=()=>{selected=selected===n?-1:n;detail=true;update();if(selected>=0)big.querySelector('.chosen').scrollIntoView({block:'nearest',inline:'nearest'})};
+  remove.setAttribute('aria-label','Remove box '+(n+1));remove.onclick=()=>commit(boxes.filter((_,j)=>j!==n));
+  row.append(btn,remove);list.append(row)
+ });overlay(big,index,true)
+}
+function commit(boxes,save=true){
+ if(save)historyByImage[index].push(edits[index]);edits[index]=boxes;selected=-1;drawing=false;detail=true;dirty=true;update()
+}
+$('undo').onclick=()=>{if(historyByImage[index].length)commit(historyByImage[index].pop(),false)};
+$('reset').onclick=()=>commit(original[index].slice());
+$('draw').onclick=()=>{drawing=!drawing;detail=true;selected=-1;update()};
+function xy(e){
+ let r=big.getBoundingClientRect(),o=items[index];
+ return [Math.round(o.w*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))),Math.round(o.h*Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))]
+}
+function rect(e){let [x,y]=xy(e),[a,b]=start;return [Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y)]}
+big.onpointerdown=e=>{
+ if(!drawing||start||e.button!==0)return;
+ e.preventDefault();big.setPointerCapture(e.pointerId);start=xy(e);temp=elem('div','rect');temp.style.setProperty('--color','#8ac4ff');place(temp,rect(e),items[index]);big.append(temp)
+};
+big.onpointermove=e=>{if(start)place(temp,rect(e),items[index])};
+big.onpointercancel=()=>{start=null;temp?.remove();temp=null};
+big.onpointerup=e=>{
+ if(!start)return;let bbox=rect(e);start=null;temp.remove();temp=null;
+ if(bbox[2]-bbox[0]>=3&&bbox[3]-bbox[1]>=3)commit([...edits[index],{bbox,crop:null,confidence:null}])
+};
+$('plus').onclick=()=>scale(zoom+.5);$('minus').onclick=()=>scale(zoom-.5);$('fit').onclick=()=>scale(1);
+$('eyes').onclick=()=>{detail=!detail;drawing=false;update()};
+$('toggle').onclick=()=>{show=!show;$('grid').classList.toggle('hide',!show);$('toggle').textContent=show?'Hide boxes':'Show boxes'};
+$('closeBtn').onclick=()=>dlg.close();
+function step(d){openPhoto(order[(order.indexOf(index)+d+order.length)%order.length])}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+dlg.onkeydown=e=>{if(start)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+dlg.onclose=()=>{let top=scrollY;render();window.scrollTo(0,top)};
+$('search').oninput=render;
+[...$('filters').children].forEach((b,j)=>b.onclick=()=>{mode=j;for(let el of $('filters').children)el.classList.toggle('active',b===el);render()});
+document.querySelectorAll('.export').forEach(b=>b.onclick=()=>{
+ let data=Object.fromEntries(items.map((o,i)=>[o.path,edits[i]]));
+ let a=elem('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=items.some((_,i)=>changed(i))?'Bern_annotations_edited.json':'Bern_predictions.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;$('saveInfo').textContent='';$('editNote').textContent=''
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+window.onresize=()=>{resizeGrid();if(dlg.open)scale(zoom)};render()
+</script></body></html>
