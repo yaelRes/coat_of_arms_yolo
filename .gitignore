@@ -2,7 +2,6 @@
 /inputs/
 /symbols/
 /pretrained/
-/weights/
 /runs/
 /dataset/
 /datasets/
@@ -61,3 +60,18 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Publish only the five reviewed checkpoints and their integrity manifest.
+/weights/*
+!/weights/SHA256SUMS
+!/weights/coat/
+!/weights/coat_v1_tuned/
+!/weights/coat_v2/
+!/weights/coat_v2_tuned/
+!/weights/coat_v2_1536/
+/weights/*/*
+!/weights/coat/best.pt
+!/weights/coat_v1_tuned/best.pt
+!/weights/coat_v2/best.pt
+!/weights/coat_v2_tuned/best.pt
+!/weights/coat_v2_1536/best.pt

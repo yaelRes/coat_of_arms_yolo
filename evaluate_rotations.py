@@ -4,7 +4,7 @@ import csv
 import argparse
 import numpy as np
 import cv2
-import coat
+from coat import best_checkpoint
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parent
@@ -57,7 +57,7 @@ def test_photos():
 
 
 def evaluate(version,run,size,device='0'):
-    model=YOLO(ROOT/'runs'/run/'weights/best.pt')
+    model=YOLO(best_checkpoint(run))
     counts=np.zeros((4,3),dtype=int)
     photos=test_photos()
     for p in photos:
@@ -89,9 +89,9 @@ if __name__=='__main__':
     with (ROOT/'rotation_comparison.csv').open('a' if extra else 'w',newline='',encoding='utf-8') as f:
         writer=None
         versions=[('V1','coat'),('V2','coat_v2')]
-        if (ROOT/'runs/coat_v2_tuned/weights/best.pt').is_file():
+        if best_checkpoint('coat_v2_tuned').is_file():
             versions.append(('V2_tuned','coat_v2_tuned'))
-        if (ROOT/'runs/coat_v1_tuned/weights/best.pt').is_file():
+        if best_checkpoint('coat_v1_tuned').is_file():
             versions.append(('V1_tuned','coat_v1_tuned'))
         if extra:
             versions=[('V1_tuned','coat_v1_tuned')]

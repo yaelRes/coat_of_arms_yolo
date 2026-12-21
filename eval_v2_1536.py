@@ -14,6 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+from coat import best_checkpoint
 from evaluate_rotations import ROOT, overlap, read_image, test_photos, turn
 from ultralytics import YOLO
 
@@ -122,7 +123,7 @@ def main():
     summary, rotations, predictions = [], [], {}
     for label, run, size in CASES:
         key = f"{label}_{size}"
-        model = YOLO(ROOT / "runs" / run / "weights/best.pt")
+        model = YOLO(best_checkpoint(run))
         val = model.val(data=str(data), split="test", batch=2, imgsz=size,
                         device=args.device, workers=0, project=str(out / "validation"),
                         name=key, plots=False, verbose=False, exist_ok=True)

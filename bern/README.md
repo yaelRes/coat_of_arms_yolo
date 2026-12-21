@@ -1,6 +1,6 @@
 # Local prediction and review
 
-Run these commands from the repository root. Place the original JPEG or PNG photographs directly in `inputs/Bern/`. The default detector uses a locally trained `runs/coat/weights/best.pt`.
+Run these commands from the repository root. Place the original JPEG or PNG photographs directly in `inputs/Bern/`. The default detector uses `runs/coat/weights/best.pt` if present, then falls back to the packaged `weights/coat/best.pt`.
 
 ```sh
 python -m bern.detect
@@ -16,7 +16,7 @@ Use `--source DIRECTORY` with both commands to review another folder. Give repea
 After the first run, predict on the same folder with another checkpoint and compare the two JSON files.
 
 ```sh
-python -m bern.detect --weights runs/coat_v2_1536/weights/best.pt --imgsz 1536 --out runs/bern/v2_1536.json
+python -m bern.detect --weights weights/coat_v2_1536/best.pt --imgsz 1536 --out runs/bern/v2_1536.json
 python -m bern.view runs/bern/predictions.json runs/bern/v2_1536.json
 ```
 

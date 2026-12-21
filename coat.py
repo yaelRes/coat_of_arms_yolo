@@ -6,10 +6,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "pretrained" / "yolov8n.pt"
+MODELS = ("coat", "coat_v1_tuned", "coat_v2", "coat_v2_tuned", "coat_v2_1536")
 os.environ["YOLO_OFFLINE"] = "true"
 os.environ["YOLO_AUTOINSTALL"] = "false"
 os.environ["YOLO_CONFIG_DIR"] = str(HERE / ".config")
 os.environ["MPLCONFIGDIR"] = str(HERE / ".config" / "matplotlib")
+
+
+def best_checkpoint(run="coat", runs=None):
+    """Prefer local training results for inference, then packaged weights."""
+    root = HERE / "runs" if runs is None else Path(runs)
+    local = root / run / "weights" / "best.pt"
+    if local.is_file() or root.resolve() != (HERE / "runs").resolve():
+        return local
+    return HERE / "weights" / run / "best.pt"
 
 
 @contextmanager
@@ -30,8 +40,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("train", "test", "predict"))
     p.add_argument("--data", type=Path, default=HERE/"dataset"/"data.yaml")
-    p.add_argument("--runs", type=Path, default=HERE/"runs")
-    p.add_argument("--weights", type=Path)
+    p.add_argument("--runs", type=Path, default=HERE/"runs",
+                   help="Run directory. A custom directory disables the packaged checkpoint fallback.")
+    p.add_argument("--model", choices=MODELS, help="Checkpoint name for predict/test (default: coat)")
+    p.add_argument("--weights", type=Path, help="Explicit checkpoint path, overriding --model")
     p.add_argument("--source", type=Path)
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--batch", type=int, default=4)
@@ -42,7 +54,9 @@ def main():
     a = p.parse_args()
     if a.action == "predict" and not a.source:
         p.error("Supply --source with an image or directory")
-    weights = a.weights or (BASE if a.action == "train" else a.runs/"coat"/"weights"/"best.pt")
+    if a.action == "train" and a.model:
+        p.error("Use --weights to choose a training checkpoint. --model is for predict/test.")
+    weights = a.weights or (BASE if a.action == "train" else best_checkpoint(a.model or "coat", a.runs))
     if not weights.is_file():
         p.error(f"Missing checkpoint: {weights}. Use --weights with a local .pt file.")
     if a.action != "predict" and not a.data.is_file():

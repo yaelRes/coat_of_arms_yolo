@@ -53,7 +53,7 @@ def evaluate(tuned=False, first=False, device="0"):
         with comparison.open(encoding="utf-8") as f:
             rows = [row for row in csv.DictReader(f) if row["model"] not in updating]
     for version, run in versions:
-        model = YOLO(RUNS / run / "weights/best.pt")
+        model = YOLO(coat.best_checkpoint(run, RUNS))
         for size in (960,1280):
             name = f"{version}_{size}"
             metrics = model.val(data=str(YAML), split="test", batch=2, imgsz=size,

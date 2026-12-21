@@ -9,6 +9,7 @@ import statistics
 from pathlib import Path
 import cv2
 import numpy as np
+from coat import best_checkpoint
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = HERE / "inputs" / "Bern" / "Bernisches_Historisches_Museum__Inv._Nr._1915.jpg"
@@ -68,7 +69,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('photo',nargs='?',type=Path,default=DEFAULT)
     parser.add_argument('--out',type=Path,default=HERE/'runs/bern/round_window.json')
-    parser.add_argument('--weights', type=Path, default=HERE/'runs/coat/weights/best.pt')
+    parser.add_argument('--weights', type=Path, default=best_checkpoint())
     parser.add_argument('--device', help='CUDA index or cpu. Defaults to automatic selection.')
     args = parser.parse_args()
     if args.out.exists() or args.out.suffix.lower() != '.json':
@@ -76,7 +77,6 @@ if __name__ == '__main__':
     for path in (args.photo, args.weights):
         if not path.is_file():
             parser.error(f'Missing file: {path}')
-    import coat  # Apply the local Ultralytics configuration before importing YOLO.
     from ultralytics import YOLO
     results = detect(YOLO(args.weights), args.photo, device=args.device)
     args.out.parent.mkdir(parents=True, exist_ok=True)

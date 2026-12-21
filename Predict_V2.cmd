@@ -8,7 +8,7 @@ if "%~1"=="" (
     pause
     exit /b 1
 )
-"%PYTHON%" -B "%~dp0coat.py" predict --weights "%~dp0runs\coat_v2\weights\best.pt" --imgsz 1280 --source "%~f1" %2 %3 %4 %5 %6 %7 %8 %9
+"%PYTHON%" -B "%~dp0coat.py" predict --model coat_v2 --imgsz 1280 --source "%~f1" %2 %3 %4 %5 %6 %7 %8 %9
 set "RESULT=%ERRORLEVEL%"
 pause
 exit /b %RESULT%

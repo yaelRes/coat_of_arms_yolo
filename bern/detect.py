@@ -3,13 +3,14 @@ import argparse
 import json
 from pathlib import Path
 
-from . import PREDICTIONS, ROOT, SOURCE
+from coat import best_checkpoint
+from . import PREDICTIONS, SOURCE
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
-    parser.add_argument("--weights", type=Path, default=ROOT / "runs/coat/weights/best.pt")
+    parser.add_argument("--weights", type=Path, default=best_checkpoint())
     parser.add_argument("--imgsz", type=int, default=960)
     parser.add_argument("--conf", type=float, default=.25)
     parser.add_argument("--device", help="CUDA index or cpu. Defaults to automatic selection.")
@@ -26,7 +27,6 @@ def main():
     if not photos:
         parser.error(f"No JPEG or PNG photos found in {args.source}")
 
-    import coat  # Configure Ultralytics before importing YOLO.
     from ultralytics import YOLO
 
     model = YOLO(args.weights)
