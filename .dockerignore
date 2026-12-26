@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!prepare.py
+!coat.py
+!v2.py
+!tune_v2.py
+!evaluate_rotations.py
+!server/
+!server/*.py

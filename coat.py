@@ -9,8 +9,8 @@ BASE = HERE / "pretrained" / "yolov8n.pt"
 MODELS = ("coat", "coat_v1_tuned", "coat_v2", "coat_v2_tuned", "coat_v2_1536")
 os.environ["YOLO_OFFLINE"] = "true"
 os.environ["YOLO_AUTOINSTALL"] = "false"
-os.environ["YOLO_CONFIG_DIR"] = str(HERE / ".config")
-os.environ["MPLCONFIGDIR"] = str(HERE / ".config" / "matplotlib")
+os.environ.setdefault("YOLO_CONFIG_DIR", str(HERE / ".config"))
+os.environ.setdefault("MPLCONFIGDIR", str(HERE / ".config" / "matplotlib"))
 
 
 def best_checkpoint(run="coat", runs=None):

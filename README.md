@@ -4,6 +4,10 @@ This repository contains the code for a single-class detector of coats of arms i
 
 **Five trained detectors are included.** Start with [V1 quarter turns](weights/coat_v1_tuned/best.pt) for general use. Supply your own photographs for prediction. The repository excludes datasets, annotations, generated images, experiment logs and rendered reports. Running the viewers locally produces pages with embedded photographs.
 
+## Remote GPU training
+
+The [Docker launcher for an A100](server/README.md) downloads the shared Drive archives into a host directory, prepares reviewed labels, and compares YOLO26m and YOLO26l on the same validation split. It saves the selected model and test metrics on the host. The YOLOv8 checkpoints below remain available for inference.
+
 ## Trained weights
 
 Each file is the validation-selected `best.pt` from one training run. The table reports single-pass performance on the same 191 test photos with 521 annotated coats of arms, using the input size shown. Every test photo had at least one annotated coat of arms.

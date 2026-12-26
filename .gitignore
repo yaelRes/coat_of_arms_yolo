@@ -9,6 +9,10 @@
 /work/
 /outputs/
 /artifacts/
+/coa-data/
+/coa-results/
+/archives/
+/results/
 /new_runs/
 *.pt
 *.pth

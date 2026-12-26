@@ -25,7 +25,9 @@ def convert(box, w, h):
 def reviewed_files(src):
     files = []
 
-    for f in sorted(src.rglob("*bounding_boxes_edit*.json")):
+    # Match the original Windows order on Linux before the seeded shuffle.
+    for f in sorted(src.rglob("*bounding_boxes_edit*.json"),
+                    key=lambda p: tuple(s.lower() for s in p.relative_to(src).parts)):
         parts = f.relative_to(src).parts
         if parts[0].casefold() == "commons_listed":
             # Check the directory holding the originals, never the crop tree.
