@@ -6,7 +6,7 @@ This repository contains the code for a single-class detector of coats of arms i
 
 ## Remote GPU training
 
-The [Docker Compose workflow for an A100](server/README.md) downloads the shared Drive archives, prepares reviewed labels, and compares YOLO26m and YOLO26l. Docker volumes retain the dataset, training logs and selected model without host path configuration. Set the Drive folder once in the private `server/drive.env` file and run `docker compose up -d --build`. The YOLOv8 checkpoints below remain available for inference.
+The [Docker Compose workflow for an A100](server/README.md) reads already extracted photographs and edited JSON annotations from a read-only directory on the server. Run `bash server/local.sh /path/to/coa` to prepare the dataset and compare YOLO26m with YOLO26l. The prepared splits and results stay in Docker volumes. Both containers run offline after the image is built. The YOLOv8 checkpoints below remain available for inference.
 
 ## Trained weights
 

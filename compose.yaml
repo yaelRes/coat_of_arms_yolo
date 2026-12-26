@@ -1,4 +1,4 @@
-name: coa-yolo
+name: coa-yolo-local
 
 services:
   prepare:
@@ -6,21 +6,28 @@ services:
       context: .
       args:
         RUNTIME: gpu
-    image: coa-yolo:training
+        TRAIN_UID: "${TRAIN_UID:-10001}"
+        TRAIN_GID: "${TRAIN_GID:-10001}"
+    image: coa-yolo:local-training
     pull_policy: build
     init: true
-    user: "10001:10001"
-    env_file:
-      - ./server/drive.env
+    network_mode: none
+    environment:
+      SOURCE_DIR: /source
     volumes:
+      - type: bind
+        source: "${COA_SOURCE:-../../coa}"
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
       - dataset:/data
     command: ["prepare"]
 
   trainer:
-    image: coa-yolo:training
+    image: coa-yolo:local-training
     pull_policy: never
     init: true
-    user: "10001:10001"
     depends_on:
       prepare:
         condition: service_completed_successfully

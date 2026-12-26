@@ -187,7 +187,7 @@ def main():
     if args.action=="prepare":
         with (DATA/".prepare.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            build(folder=os.environ.get("DRIVE_FOLDER",""))
+            build(folder=os.environ.get("DRIVE_FOLDER",""), source=os.environ.get("SOURCE_DIR"))
         return
     if args.action=="check":
         device_info(args.cpu)

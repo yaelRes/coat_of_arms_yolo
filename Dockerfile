@@ -33,8 +33,10 @@ COPY --chmod=0644 server/*.py server/
 COPY --chmod=0755 server/job.sh server/job.sh
 ENV USER=trainer LOGNAME=trainer DATA_DIR=/data RESULTS_DIR=/results
 # Docker copies these permissions into fresh named volumes at first use.
-RUN install -d -o 10001 -g 10001 /data /results
-USER 10001:10001
+ARG TRAIN_UID=10001
+ARG TRAIN_GID=10001
+RUN install -d -o "${TRAIN_UID}" -g "${TRAIN_GID}" /data /results
+USER ${TRAIN_UID}:${TRAIN_GID}
 # Catch inaccessible files before Compose starts preparation on the server.
 RUN python -m server.train --help >/dev/null && bash -n server/job.sh \
     && test -w /data && test -w /results
