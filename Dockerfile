@@ -10,15 +10,21 @@ RUN pip install --no-cache-dir torch==2.11.0 torchvision==0.26.0 --index-url htt
 
 FROM pytorch/pytorch:2.11.0-cuda12.8-cudnn9-runtime AS gpu
 RUN python -c "import torch, torchvision; assert torch.version.cuda and torch.__version__.startswith('2.11.')"
+ARG VENV_PACKAGE=python3-venv
 
 FROM ${RUNTIME} AS training
+ARG RUNTIME
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 \
     YOLO_OFFLINE=true YOLO_AUTOINSTALL=false YOLO_CONFIG_DIR=/tmp/yolo MPLCONFIGDIR=/tmp/mpl \
-    HOME=/tmp MPLBACKEND=Agg
-RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 ca-certificates \
+    HOME=/tmp MPLBACKEND=Agg VIRTUAL_ENV=/opt/coa-venv
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 ca-certificates ${VENV_PACKAGE:-} \
     && rm -rf /var/lib/apt/lists/*
+# The Ubuntu GPU base manages its system Python. Reuse its CUDA wheels in a private venv.
+RUN python -m venv --system-site-packages "$VIRTUAL_ENV"
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 RUN python -m pip install --no-cache-dir ultralytics==8.4.218 gdown==7.0.1 \
-    && python -c "import cv2, torch, torchvision, ultralytics; assert torch.__version__.startswith('2.11.')"
+    && python -c "import cv2, gdown, os, sys, torch, torchvision, ultralytics; assert sys.prefix == os.environ['VIRTUAL_ENV']; assert torch.__version__.startswith('2.11.'); assert os.environ['RUNTIME'] != 'gpu' or torch.version.cuda"
 WORKDIR /opt/coa
 COPY --from=assets /opt/models/ /opt/models/
 COPY coat.py v2.py tune_v2.py prepare.py evaluate_rotations.py ./
