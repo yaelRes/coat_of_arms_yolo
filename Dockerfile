@@ -27,11 +27,16 @@ RUN python -m pip install --no-cache-dir ultralytics==8.4.218 gdown==7.0.1 \
     && python -c "import cv2, gdown, os, sys, torch, torchvision, ultralytics; assert sys.prefix == os.environ['VIRTUAL_ENV']; assert torch.__version__.startswith('2.11.'); assert os.environ['RUNTIME'] != 'gpu' or torch.version.cuda"
 WORKDIR /opt/coa
 COPY --from=assets /opt/models/ /opt/models/
-COPY coat.py v2.py tune_v2.py prepare.py evaluate_rotations.py ./
-COPY server/*.py server/
-COPY server/job.sh server/job.sh
+# ZIP extraction and restrictive host umasks can leave source files at 0600.
+COPY --chmod=0644 coat.py v2.py tune_v2.py prepare.py evaluate_rotations.py ./
+COPY --chmod=0644 server/*.py server/
+COPY --chmod=0755 server/job.sh server/job.sh
 ENV USER=trainer LOGNAME=trainer DATA_DIR=/data RESULTS_DIR=/results
 # Docker copies these permissions into fresh named volumes at first use.
 RUN install -d -o 10001 -g 10001 /data /results
+USER 10001:10001
+# Catch inaccessible files before Compose starts preparation on the server.
+RUN python -m server.train --help >/dev/null && bash -n server/job.sh \
+    && test -w /data && test -w /results
 ENTRYPOINT ["python", "-m", "server.train"]
 CMD ["--help"]
