@@ -59,6 +59,8 @@ __pycache__/
 venv/
 .env
 .env.*
+/server/drive.env
+/compose.override.yaml
 .pytest_cache/
 .idea/
 .vscode/

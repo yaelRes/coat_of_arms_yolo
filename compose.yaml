@@ -1,0 +1,50 @@
+name: coa-yolo
+
+services:
+  prepare:
+    build:
+      context: .
+      args:
+        RUNTIME: gpu
+    image: coa-yolo:training
+    pull_policy: build
+    init: true
+    user: "10001:10001"
+    env_file:
+      - ./server/drive.env
+    volumes:
+      - dataset:/data
+    command: ["prepare"]
+
+  trainer:
+    image: coa-yolo:training
+    pull_policy: never
+    init: true
+    user: "10001:10001"
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    network_mode: none
+    shm_size: 8gb
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+    volumes:
+      - dataset:/data
+      - results:/results
+    environment:
+      RUN_NAME: a100
+      MODELS: "yolo26m yolo26l"
+      IMGSZ: "1536"
+      BATCH: "4"
+      EPOCHS: "100"
+      WORKERS: "4"
+    entrypoint: ["bash", "server/job.sh"]
+
+volumes:
+  dataset:
+  results:

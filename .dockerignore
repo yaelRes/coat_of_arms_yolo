@@ -6,4 +6,6 @@
 !tune_v2.py
 !evaluate_rotations.py
 !server/
+server/**
 !server/*.py
+!server/job.sh

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from server.data import DATA, build
 
-RESULTS = Path("/results")
+RESULTS = Path(os.environ.get("RESULTS_DIR", "/results"))
 MODELS = Path("/opt/models")
 
 

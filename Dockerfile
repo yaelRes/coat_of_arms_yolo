@@ -23,6 +23,9 @@ WORKDIR /opt/coa
 COPY --from=assets /opt/models/ /opt/models/
 COPY coat.py v2.py tune_v2.py prepare.py evaluate_rotations.py ./
 COPY server/*.py server/
-ENV USER=trainer LOGNAME=trainer
+COPY server/job.sh server/job.sh
+ENV USER=trainer LOGNAME=trainer DATA_DIR=/data RESULTS_DIR=/results
+# Docker copies these permissions into fresh named volumes at first use.
+RUN install -d -o 10001 -g 10001 /data /results
 ENTRYPOINT ["python", "-m", "server.train"]
 CMD ["--help"]

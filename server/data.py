@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
 import stat
@@ -12,7 +13,7 @@ from pathlib import Path, PurePosixPath
 
 import prepare
 
-DATA = Path("/data")
+DATA = Path(os.environ.get("DATA_DIR", "/data"))
 ALIASES = {f"commons_{key}_partly": f"commons_{key}" for key in ("listed", "stained_glass")}
 
 
